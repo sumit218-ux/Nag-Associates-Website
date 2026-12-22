@@ -3,7 +3,7 @@
   "short_name": "Nag & Assoc.",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#f4f2ed",
+  "background_color": "#ffffff",
   "theme_color": "#13254a",
   "icons": [
     { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
