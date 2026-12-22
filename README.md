@@ -1,11 +1,10 @@
-# Nag & Associates – Website
+# Nag & Associates website
 
-Static website for **Nag & Associates** (Survey Consultancy · Digital Survey & Printing Solution, Raniganj) and its sister concern **Aadrita Buildcon LLP** (commercial building construction).
+Static website for Nag & Associates (survey consultancy, Raniganj) and its group companies, Aadrita Buildcon LLP and Topogrid Consultants. No build step and no database.
 
-## Structure
-- `index.html` – single-page site (Home, About, Survey Services, Plans & Approvals, Printing, Aadrita Buildcon LLP, Contact)
-- `assets/css/style.css` – styles (responsive)
-- `assets/js/main.js` – mobile menu, scroll effects, enquiry form (opens WhatsApp or email)
+- `index.html`: the page
+- `assets/css/style.css`: styles
+- `assets/js/terrain.js`: the scroll-driven "From land to landmark" scene (plain canvas, no libraries)
+- `assets/js/main.js`: menu, services list, one-time drawings, enquiry form (opens WhatsApp or email)
 
-## Run / Host
-No build step. Open `index.html` in a browser, or upload the whole folder to any static host (Hostinger, GitHub Pages, Netlify, etc.).
+When you change a CSS or JS file, raise the `?v=` number in `index.html` so browsers fetch the new version.
