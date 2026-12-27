@@ -65,6 +65,10 @@ BASE_URL=https://nag-associates-website.sumit218.workers.dev node .claude/skills
   can't show you that you forgot; returning visitors would keep the old file.
 - **A full-page screenshot misleads.** The hero is a tall sticky section and the About and
   Printing drawings play only once seen. Use `stage` and `goto`, which scroll and wait.
+- **`ss <name> #contact` on a phone shows the header across the form.** The section is taller
+  than the screen and the header is sticky. It isn't a layout bug; use `ss <name>` alone.
+- **A plain dark box where the map should be** means Google Maps is still loading. Run
+  `eval new Promise(r=>setTimeout(r,6000))` before `ss`.
 - **Stage 1's heading is the page's `h1`; stages 2-4 are `h2`.** `.step.on h2` hangs on stage 1.
 - **The enquiry form leaves the site** (WhatsApp or email). The driver records
   `window.open` instead of following it, so nothing is sent.
