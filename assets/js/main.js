@@ -34,15 +34,21 @@
 
   /* Enquiry form: opens WhatsApp or email with the details filled in */
   var form = document.getElementById('contactForm'), note = document.getElementById('formNote');
+  var needed = { name: 'Enter your name.', phone: 'Enter your phone number so we can call you back.' };
+  function mark(el, bad) {
+    el.setAttribute('aria-invalid', bad);
+    document.getElementById(el.name + 'Err').textContent = bad ? needed[el.name] : '';
+  }
+  form.addEventListener('input', function (e) { if (needed[e.target.name] && e.target.value.trim()) mark(e.target, false); });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var d = new FormData(form), missing = null;
-    ['name', 'phone'].forEach(function (n) {
+    Object.keys(needed).forEach(function (n) {
       var el = form.elements[n], bad = !el.value.trim();
-      el.setAttribute('aria-invalid', bad);
+      mark(el, bad);
       if (bad && !missing) missing = el;
     });
-    if (missing) { note.textContent = 'Add your name and phone number so we can call you back.'; missing.focus(); return; }
+    if (missing) { note.textContent = ''; missing.focus(); return; }
     var text = 'Enquiry from website\nName: ' + d.get('name').trim() + '\nPhone: ' + d.get('phone').trim() + '\nService: ' + d.get('service') + '\nMessage: ' + d.get('message');
     if (d.get('via') === 'email') {
       note.textContent = 'Your email app is opening. Press send there to finish.';
@@ -52,6 +58,19 @@
       window.open('https://wa.me/919564295656?text=' + encodeURIComponent(text), '_blank', 'noopener');
     }
   });
+
+  /* The round WhatsApp button steps aside where it would cover the form or footer */
+  var wa = document.querySelector('.wa'), near = [];
+  if ('IntersectionObserver' in window) {
+    var aside = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        near = near.filter(function (x) { return x !== e.target; });
+        if (e.isIntersecting) near.push(e.target);
+      });
+      wa.classList.toggle('away', near.length > 0);
+    }, { rootMargin: '0px 0px -25% 0px' });
+    [document.getElementById('contact'), document.querySelector('.footer')].forEach(function (el) { aside.observe(el); });
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
