@@ -103,7 +103,7 @@ async function smoke() {
       await b.tap(); const closed = await b.getAttribute('aria-expanded');
       check('phone: service opens and closes', opened === 'true' && closed === 'false');
       await p.tap('#contactForm .btn');
-      check('form: empty is refused', /Add your name/.test(await p.textContent('#formNote')) && await p.evaluate(() => document.activeElement.name === 'name'));
+      check('form: empty is refused', /Enter your name/.test(await p.textContent('#nameErr')) && /phone number/.test(await p.textContent('#phoneErr')) && await p.evaluate(() => document.activeElement.name === 'name'));
       await p.fill('[name=name]', 'Test & Co');
       await p.fill('[name=phone]', '99');
       await p.tap('#contactForm .btn');
